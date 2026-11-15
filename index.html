@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>CSS Loader Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>CSS Loader Animation</h1>
+    <section class="showcase" aria-label="CSS loader animation examples">
+      <article class="loader-card">
+        <div class="preview"><div class="hex-pulse" aria-label="Pulsing hexagon"></div></div>
+        <div class="code-panel">
+          <div class="code-heading">Hexagon Pulse <button class="copy" data-copy="hexCode">Copy</button></div>
+          <pre><code id="hexCode">.hex-pulse {
+  clip-path: polygon(
+    25% 6%, 75% 6%, 100% 50%,
+    75% 94%, 25% 94%, 0 50%
+  );
+  background: linear-gradient(135deg,#9b70ff,#27d8ff);
+  animation: hexPulse 1.2s infinite ease-in-out;
+}
+@keyframes hexPulse {
+  50% { transform: scale(.72) rotate(30deg); }
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="loader-card">
+        <div class="preview"><div class="dna" aria-label="DNA spiral"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="code-panel">
+          <div class="code-heading">DNA Spiral <button class="copy" data-copy="dnaCode">Copy</button></div>
+          <pre><code id="dnaCode">.dna {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+.dna span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 -34px;
+  animation: dnaSpin 1.6s linear infinite;
+}
+@keyframes dnaSpin {
+  to { transform: rotate(360deg); }
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="loader-card">
+        <div class="preview"><div class="wave-dots" aria-label="Wave dots"><span></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="code-panel">
+          <div class="code-heading">Wave Dots <button class="copy" data-copy="waveCode">Copy</button></div>
+          <pre><code id="waveCode">.wave-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #347dff;
+  animation: waveDot 1.5s
+    infinite ease-in-out alternate;
+}
+@keyframes waveDot {
+  to { transform: translateY(-14px); }
+}
+.wave-dots span:nth-child(even) {
+  animation-delay: .2s;
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="loader-card">
+        <div class="preview"><div class="flip-cube" aria-label="Flipping cube"></div></div>
+        <div class="code-panel">
+          <div class="code-heading">Flip Cube <button class="copy" data-copy="cubeCode">Copy</button></div>
+          <pre><code id="cubeCode">.flip-cube {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: linear-gradient(135deg,
+    #ff8b26, #ff3d4d);
+  animation: flipCube 1.3s
+    infinite ease-in-out;
+}
+@keyframes flipCube {
+  50% {
+    transform: perspective(90px)
+      rotateX(180deg) rotateY(0deg)
+      scale(.8);
+    border-radius: 50%;
+  }
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="loader-card">
+        <div class="preview"><div class="conic-spinner" aria-label="Conic gradient spinner"></div></div>
+        <div class="code-panel">
+          <div class="code-heading">Conic Gradient Spinner <button class="copy" data-copy="conicCode">Copy</button></div>
+          <pre><code id="conicCode">.conic-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #16e6ff, #a33bff, #ff3c9d,
+    #16e6ff
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side, transparent 62%, #000 64%
+  );
+  mask: radial-gradient(
+    farthest-side, transparent 62%, #000 64%
+  );
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}</code></pre>
+        </div>
+      </article>
+    </section>
+    <p class="footer">Five pure CSS loader animations · No external libraries</p>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
